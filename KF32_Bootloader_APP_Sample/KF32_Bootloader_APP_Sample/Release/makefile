@@ -1,0 +1,41 @@
+################################################################################
+# 自动生成的文件。不要编辑！
+################################################################################
+
+-include ../makefile.init
+
+RM := rm -rf
+
+# All of the sources participating in the build are defined here
+-include sources.mk
+-include src/subdir.mk
+-include config/subdir.mk
+-include subdir.mk
+-include objects.mk
+
+-include $(C_DEPS)
+
+-include ../makefile.defs
+
+# Add inputs and outputs from these tool invocations to the build variables 
+
+# 所有目标
+all: KF32_Bootloader_APP_Sample.hex
+
+# 工具调用
+KF32_Bootloader_APP_Sample.hex: $(OBJS) $(USER_RELS)
+	@echo 'Building target: $@'
+	@echo 'Invoking: C Project Linker Release'
+	kf32-ld $(OBJS) $(USER_RELS) $(LIBS) -L"C:/Program Files (x86)/ChipON IDE/KungFu32/ChiponCC32/lib/ccr1_issue" -lmath -lio -lstring -lstdlib -lctype -lcrtv1 -T"../KF32F350MQV.ld" --gc-sections -o  "KF32_Bootloader_APP_Sample.elf" -Map "KF32_Bootloader_APP_Sample.map"
+	@echo 'Finished building target: $@'
+	@echo ' '
+
+# 其他目标
+clean:
+	-$(RM) $(OBJS)$(EXECUTABLES)$(C_DEPS) KF32_Bootloader_APP_Sample.hex
+	-@echo ' '
+
+.PHONY: all clean dependents
+.SECONDARY:
+
+-include ../makefile.targets

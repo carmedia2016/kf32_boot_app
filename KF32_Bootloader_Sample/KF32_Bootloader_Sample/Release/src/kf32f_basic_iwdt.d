@@ -1,0 +1,6 @@
+src/kf32f_basic_iwdt.o: ../src/kf32f_basic_iwdt.c \
+ D:\workspace32\KF32_Bootloader_Sample\inc/kf32f_basic_iwdt.h \
+ D:\workspace32\KF32_Bootloader_Sample\inc/KF32F_BASIC.h \
+ C:/Program\ Files\ (x86)/ChipON\ IDE/KungFu32/ChiponCC32/include/Sys/stdint.h \
+ C:/Program\ Files\ (x86)/ChipON\ IDE/KungFu32/ChiponCC32/include/Sys/stddef.h \
+ D:\workspace32\KF32_Bootloader_Sample\inc/KF32F_Config.h

@@ -1,0 +1,1459 @@
+
+KF32_Bootloader_APP_Sample.elf:     file format elf32-kungfu32-little
+
+
+Disassembly of section .text:
+
+00008000 <_start>:
+_start():
+    8000:	00 00       	NOP      NOP      
+    8002:	02 10       	MOV       R0, #2
+    8004:	18 89       	LD.B      R3, [R0 + #4]
+    8006:	00 00       	NOP      NOP      
+    8008:	90 8a       	LD.B      R2, [R0 + #10]
+    800a:	00 00       	NOP      NOP      
+    800c:	94 8a       	LD.B      R2, [R4 + #10]
+    800e:	00 00       	NOP      NOP      
+    8010:	00 00       	NOP      NOP      
+    8012:	00 00       	NOP      NOP      
+    8014:	98 8a       	LD.B      R3, [R0 + #10]
+    8016:	00 00       	NOP      NOP      
+    8018:	00 00       	NOP      NOP      
+    801a:	00 00       	NOP      NOP      
+    801c:	2c d7       	ORL       R5, R4, R4
+    801e:	fb ef       	ST.W      [R7 + R7], R3
+	...
+    802c:	9c 8a       	LD.B      R3, [R4 + #10]
+	...
+    8036:	00 00       	NOP      NOP      
+    8038:	a0 8a       	LD.B      R4, [R0 + #10]
+    803a:	00 00       	NOP      NOP      
+    803c:	a4 8a       	LD.B      R4, [R4 + #10]
+	...
+    80fe:	00 00       	NOP      NOP      
+    8100:	a8 8a       	LD.B      R5, [R0 + #10]
+	...
+
+00008200 <GPIO_Reset>:
+GPIO_Reset():
+    8200:	81 5f       	PUSH      {R6,LR}
+    8202:	0d 45       	LD        R5, [PC + #13]        ;->0x8234  :=0x50000000
+    8204:	05 70       	CMP       R0, R5
+    8206:	33 f0       	JZ        $+51                  ;->0x826c
+    8208:	0c 45       	LD        R5, [PC + #12]        ;->0x8238  :=0x50000040
+    820a:	05 70       	CMP       R0, R5
+    820c:	3c f0       	JZ        $+60                  ;->0x8284
+    820e:	0c 45       	LD        R5, [PC + #12]        ;->0x823c  :=0x50000080
+    8210:	05 70       	CMP       R0, R5
+    8212:	45 f0       	JZ        $+69                  ;->0x829c
+    8214:	0b 45       	LD        R5, [PC + #11]        ;->0x8240  :=0x500000c0
+    8216:	05 70       	CMP       R0, R5
+    8218:	4e f0       	JZ        $+78                  ;->0x82b4
+    821a:	0b 45       	LD        R5, [PC + #11]        ;->0x8244  :=0x50000100
+    821c:	05 70       	CMP       R0, R5
+    821e:	57 f0       	JZ        $+87                  ;->0x82cc
+    8220:	0a 45       	LD        R5, [PC + #10]        ;->0x8248  :=0x50000140
+    8222:	05 70       	CMP       R0, R5
+    8224:	60 f0       	JZ        $+96                  ;->0x82e4
+    8226:	0a 45       	LD        R5, [PC + #10]        ;->0x824c  :=0x50000180
+    8228:	05 70       	CMP       R0, R5
+    822a:	69 f0       	JZ        $+105                 ;->0x82fc
+    822c:	09 45       	LD        R5, [PC + #9]         ;->0x8250  :=0x500001c0
+    822e:	05 70       	CMP       R0, R5
+    8230:	12 f0       	JZ        $+18                  ;->0x8254
+    8232:	81 5e       	POP       {R6,PC}
+    8234:	00 00 00 50 	.long     0x50000000 ->1342177280
+    8238:	40 00 00 50 	.long     0x50000040 ->1342177344
+    823c:	80 00 00 50 	.long     0x50000080 ->1342177408
+    8240:	c0 00 00 50 	.long     0x500000c0 ->1342177472
+    8244:	00 01 00 50 	.long     0x50000100 ->1342177536
+    8248:	40 01 00 50 	.long     0x50000140 ->1342177600
+    824c:	80 01 00 50 	.long     0x50000180 ->1342177664
+    8250:	c0 01 00 50 	.long     0x500001c0 ->1342177728
+    8254:	00 18       	MOV       R0, #128
+    8256:	11 10       	MOV       R1, #1
+    8258:	2f 46       	LD        R6, [PC + #47]        ;->0x8314  :=0x8694
+    825a:	06 5c       	LJMP      R6
+    825c:	00 18       	MOV       R0, #128
+    825e:	10 10       	MOV       R1, #0
+    8260:	06 5c       	LJMP      R6
+    8262:	00 18       	MOV       R0, #128
+    8264:	11 10       	MOV       R1, #1
+    8266:	2d 45       	LD        R5, [PC + #45]        ;->0x8318  :=0x8640
+    8268:	05 5c       	LJMP      R5
+    826a:	e4 07       	SJMP      $-28                  ;->0x8232
+    826c:	01 10       	MOV       R0, #1
+    826e:	20 58       	MOV       R1, R0
+    8270:	29 46       	LD        R6, [PC + #41]        ;->0x8314  :=0x8694
+    8272:	06 5c       	LJMP      R6
+    8274:	01 10       	MOV       R0, #1
+    8276:	10 10       	MOV       R1, #0
+    8278:	06 5c       	LJMP      R6
+    827a:	01 10       	MOV       R0, #1
+    827c:	20 58       	MOV       R1, R0
+    827e:	27 45       	LD        R5, [PC + #39]        ;->0x8318  :=0x8640
+    8280:	05 5c       	LJMP      R5
+    8282:	d8 07       	SJMP      $-40                  ;->0x8232
+    8284:	02 10       	MOV       R0, #2
+    8286:	11 10       	MOV       R1, #1
+    8288:	23 46       	LD        R6, [PC + #35]        ;->0x8314  :=0x8694
+    828a:	06 5c       	LJMP      R6
+    828c:	02 10       	MOV       R0, #2
+    828e:	10 10       	MOV       R1, #0
+    8290:	06 5c       	LJMP      R6
+    8292:	02 10       	MOV       R0, #2
+    8294:	11 10       	MOV       R1, #1
+    8296:	21 45       	LD        R5, [PC + #33]        ;->0x8318  :=0x8640
+    8298:	05 5c       	LJMP      R5
+    829a:	cc 07       	SJMP      $-52                  ;->0x8232
+    829c:	04 10       	MOV       R0, #4
+    829e:	11 10       	MOV       R1, #1
+    82a0:	1d 46       	LD        R6, [PC + #29]        ;->0x8314  :=0x8694
+    82a2:	06 5c       	LJMP      R6
+    82a4:	04 10       	MOV       R0, #4
+    82a6:	10 10       	MOV       R1, #0
+    82a8:	06 5c       	LJMP      R6
+    82aa:	04 10       	MOV       R0, #4
+    82ac:	11 10       	MOV       R1, #1
+    82ae:	1b 45       	LD        R5, [PC + #27]        ;->0x8318  :=0x8640
+    82b0:	05 5c       	LJMP      R5
+    82b2:	c0 07       	SJMP      $-64                  ;->0x8232
+    82b4:	08 10       	MOV       R0, #8
+    82b6:	11 10       	MOV       R1, #1
+    82b8:	17 46       	LD        R6, [PC + #23]        ;->0x8314  :=0x8694
+    82ba:	06 5c       	LJMP      R6
+    82bc:	08 10       	MOV       R0, #8
+    82be:	10 10       	MOV       R1, #0
+    82c0:	06 5c       	LJMP      R6
+    82c2:	08 10       	MOV       R0, #8
+    82c4:	11 10       	MOV       R1, #1
+    82c6:	15 45       	LD        R5, [PC + #21]        ;->0x8318  :=0x8640
+    82c8:	05 5c       	LJMP      R5
+    82ca:	b4 07       	SJMP      $-76                  ;->0x8232
+    82cc:	00 11       	MOV       R0, #16
+    82ce:	11 10       	MOV       R1, #1
+    82d0:	11 46       	LD        R6, [PC + #17]        ;->0x8314  :=0x8694
+    82d2:	06 5c       	LJMP      R6
+    82d4:	00 11       	MOV       R0, #16
+    82d6:	10 10       	MOV       R1, #0
+    82d8:	06 5c       	LJMP      R6
+    82da:	00 11       	MOV       R0, #16
+    82dc:	11 10       	MOV       R1, #1
+    82de:	0f 45       	LD        R5, [PC + #15]        ;->0x8318  :=0x8640
+    82e0:	05 5c       	LJMP      R5
+    82e2:	a8 07       	SJMP      $-88                  ;->0x8232
+    82e4:	00 12       	MOV       R0, #32
+    82e6:	11 10       	MOV       R1, #1
+    82e8:	0b 46       	LD        R6, [PC + #11]        ;->0x8314  :=0x8694
+    82ea:	06 5c       	LJMP      R6
+    82ec:	00 12       	MOV       R0, #32
+    82ee:	10 10       	MOV       R1, #0
+    82f0:	06 5c       	LJMP      R6
+    82f2:	00 12       	MOV       R0, #32
+    82f4:	11 10       	MOV       R1, #1
+    82f6:	09 45       	LD        R5, [PC + #9]         ;->0x8318  :=0x8640
+    82f8:	05 5c       	LJMP      R5
+    82fa:	9c 07       	SJMP      $-100                 ;->0x8232
+    82fc:	00 14       	MOV       R0, #64
+    82fe:	11 10       	MOV       R1, #1
+    8300:	05 46       	LD        R6, [PC + #5]         ;->0x8314  :=0x8694
+    8302:	06 5c       	LJMP      R6
+    8304:	00 14       	MOV       R0, #64
+    8306:	10 10       	MOV       R1, #0
+    8308:	06 5c       	LJMP      R6
+    830a:	00 14       	MOV       R0, #64
+    830c:	11 10       	MOV       R1, #1
+    830e:	03 45       	LD        R5, [PC + #3]         ;->0x8318  :=0x8640
+    8310:	05 5c       	LJMP      R5
+    8312:	90 07       	SJMP      $-112                 ;->0x8232
+    8314:	94 86 00 00 	.long     0x00008694 ->34452
+    8318:	40 86 00 00 	.long     0x00008640 ->34368
+
+0000831c <GPIO_Configuration>:
+GPIO_Configuration():
+    831c:	1f 5f       	PUSH      {R6-R10}
+    831e:	61 82       	LD.W      R6, [R1]
+    8320:	50 10       	MOV       R5, #0
+    8322:	21 10       	MOV       R2, #1
+    8324:	a3 10       	MOV       R10, #3
+    8326:	04 04       	SJMP      $+4                   ;->0x832e
+    8328:	6d c0       	ADD       R5, R5, #1
+    832a:	50 39       	CMP       R5, #16
+    832c:	31 f0       	JZ        $+49                  ;->0x838e
+    832e:	62 db       	LSL       R4, R2, R5
+    8330:	9c d5       	ANL       R3, R4, R6
+    8332:	34 70       	CMP       R3, R4
+    8334:	fa f1       	JNZ       $-6                   ;->0x8328
+    8336:	65 c3       	ADD       R4, R5, R5
+    8338:	78 99       	LD.W      R7, [R0 + #5]
+    833a:	27 59       	MOV       R9, R7
+    833c:	ea 58       	MOV       R7, R10
+    833e:	3f db       	LSL       R7, R7, R4
+    8340:	87 68       	NOT       R8, R7
+    8342:	89 69       	ANL       R8, R9
+    8344:	79 98       	LD.W      R7, [R1 + #1]
+    8346:	3f db       	LSL       R7, R7, R4
+    8348:	87 6a       	ORL       R8, R7
+    834a:	e8 58       	MOV       R7, R8
+    834c:	47 a1       	ST.W      [R0 + #5], R7
+    834e:	79 98       	LD.W      R7, [R1 + #1]
+    8350:	7f cc       	SUB       R7, R7, #1
+    8352:	71 38       	CMP       R7, #1
+    8354:	1f f9       	JLS       $+31                  ;->0x8392
+    8356:	33 68       	NOT       R3, R3
+    8358:	b8 99       	LD.W      R7, [R0 + #6]
+    835a:	27 59       	MOV       R9, R7
+    835c:	3a db       	LSL       R7, R2, R4
+    835e:	87 68       	NOT       R8, R7
+    8360:	89 69       	ANL       R8, R9
+    8362:	b9 98       	LD.W      R7, [R1 + #2]
+    8364:	27 db       	LSL       R4, R7, R4
+    8366:	e8 58       	MOV       R7, R8
+    8368:	27 d7       	ORL       R4, R7, R4
+    836a:	84 a1       	ST.W      [R0 + #6], R4
+    836c:	a0 98       	LD.W      R4, [R0 + #2]
+    836e:	23 d5       	ANL       R4, R3, R4
+    8370:	04 59       	MOV       R8, R4
+    8372:	39 99       	LD.W      R7, [R1 + #4]
+    8374:	67 db       	LSL       R4, R7, R5
+    8376:	e8 58       	MOV       R7, R8
+    8378:	27 d7       	ORL       R4, R7, R4
+    837a:	84 a0       	ST.W      [R0 + #2], R4
+    837c:	e0 98       	LD.W      R4, [R0 + #3]
+    837e:	1b d5       	ANL       R3, R3, R4
+    8380:	79 99       	LD.W      R7, [R1 + #5]
+    8382:	67 db       	LSL       R4, R7, R5
+    8384:	1b d7       	ORL       R3, R3, R4
+    8386:	c3 a0       	ST.W      [R0 + #3], R3
+    8388:	6d c0       	ADD       R5, R5, #1
+    838a:	50 39       	CMP       R5, #16
+    838c:	d1 f1       	JNZ       $-47                  ;->0x832e
+    838e:	1f 5e       	POP       {R6-R10}
+    8390:	1d 5c       	JMP       LR
+    8392:	38 99       	LD.W      R7, [R0 + #4]
+    8394:	07 59       	MOV       R8, R7
+    8396:	33 68       	NOT       R3, R3
+    8398:	e3 58       	MOV       R7, R3
+    839a:	78 69       	ANL       R7, R8
+    839c:	07 59       	MOV       R8, R7
+    839e:	f9 98       	LD.W      R7, [R1 + #3]
+    83a0:	7f db       	LSL       R7, R7, R5
+    83a2:	87 6a       	ORL       R8, R7
+    83a4:	e8 58       	MOV       R7, R8
+    83a6:	07 a1       	ST.W      [R0 + #4], R7
+    83a8:	d8 07       	SJMP      $-40                  ;->0x8358
+	...
+
+000083ac <GPIO_Struct_Init>:
+GPIO_Struct_Init():
+    83ac:	05 45       	LD        R5, [PC + #5]         ;->0x83c0  :=0xffff
+    83ae:	05 85       	ST.W      [R0], R5
+    83b0:	53 10       	MOV       R5, #3
+    83b2:	45 a0       	ST.W      [R0 + #1], R5
+    83b4:	50 10       	MOV       R5, #0
+    83b6:	85 a0       	ST.W      [R0 + #2], R5
+    83b8:	c5 a0       	ST.W      [R0 + #3], R5
+    83ba:	05 a1       	ST.W      [R0 + #4], R5
+    83bc:	45 a1       	ST.W      [R0 + #5], R5
+    83be:	1d 5c       	JMP       LR
+    83c0:	ff ff 00 00 	.long     0x0000ffff ->65535
+
+000083c4 <GPIO_Pin_Lock_Config>:
+GPIO_Pin_Lock_Config():
+    83c4:	11 d0       	ZXT.H     R1, R1
+    83c6:	e0 99       	LD.W      R4, [R0 + #7]
+    83c8:	04 45       	LD        R5, [PC + #4]         ;->0x83d8  :=0x5c5a0000
+    83ca:	6c d7       	ORL       R5, R4, R5
+    83cc:	20 38       	CMP       R2, #0
+    83ce:	07 f1       	JNZ       $+7                   ;->0x83dc
+    83d0:	11 68       	NOT       R1, R1
+    83d2:	69 d5       	ANL       R5, R1, R5
+    83d4:	c5 a1       	ST.W      [R0 + #7], R5
+    83d6:	1d 5c       	JMP       LR
+    83d8:	00 00 5a 5c 	.long     0x5c5a0000 ->1549402112
+    83dc:	69 d7       	ORL       R5, R1, R5
+    83de:	c5 a1       	ST.W      [R0 + #7], R5
+    83e0:	1d 5c       	JMP       LR
+
+000083e2 <GPIO_Write_Mode_Bits>:
+GPIO_Write_Mode_Bits():
+    83e2:	03 5f       	PUSH      {R6-R7}
+    83e4:	11 d0       	ZXT.H     R1, R1
+    83e6:	58 99       	LD.W      R3, [R0 + #5]
+    83e8:	10 38       	CMP       R1, #0
+    83ea:	0f f0       	JZ        $+15                  ;->0x8408
+    83ec:	50 10       	MOV       R5, #0
+    83ee:	61 10       	MOV       R6, #1
+    83f0:	73 10       	MOV       R7, #3
+    83f2:	a1 d5       	ANL       R4, R1, R6
+    83f4:	06 f0       	JZ        $+6                   ;->0x8400
+    83f6:	67 db       	LSL       R4, R7, R5
+    83f8:	44 68       	NOT       R4, R4
+    83fa:	dc d4       	ANL       R3, R4, R3
+    83fc:	62 db       	LSL       R4, R2, R5
+    83fe:	1b d7       	ORL       R3, R3, R4
+    8400:	09 7c       	LSR       R1, #1
+    8402:	ad c0       	ADD       R5, R5, #2
+    8404:	10 38       	CMP       R1, #0
+    8406:	f6 f1       	JNZ       $-10                  ;->0x83f2
+    8408:	43 a1       	ST.W      [R0 + #5], R3
+    840a:	03 5e       	POP       {R6-R7}
+    840c:	1d 5c       	JMP       LR
+
+0000840e <GPIO_Set_Output_Data_Bits>:
+GPIO_Set_Output_Data_Bits():
+    840e:	11 d0       	ZXT.H     R1, R1
+    8410:	68 98       	LD.W      R5, [R0 + #1]
+    8412:	20 38       	CMP       R2, #0
+    8414:	05 f1       	JNZ       $+5                   ;->0x841e
+    8416:	11 68       	NOT       R1, R1
+    8418:	49 d5       	ANL       R1, R1, R5
+    841a:	41 a0       	ST.W      [R0 + #1], R1
+    841c:	1d 5c       	JMP       LR
+    841e:	49 d7       	ORL       R1, R1, R5
+    8420:	41 a0       	ST.W      [R0 + #1], R1
+    8422:	1d 5c       	JMP       LR
+
+00008424 <GPIO_Toggle_Output_Data_Config>:
+GPIO_Toggle_Output_Data_Config():
+    8424:	11 d0       	ZXT.H     R1, R1
+    8426:	68 98       	LD.W      R5, [R0 + #1]
+    8428:	49 d9       	XRL       R1, R1, R5
+    842a:	41 a0       	ST.W      [R0 + #1], R1
+    842c:	1d 5c       	JMP       LR
+
+0000842e <GPIO_Pin_RMP_Config>:
+GPIO_Pin_RMP_Config():
+    842e:	11 d0       	ZXT.H     R1, R1
+    8430:	22 d1       	ZXT.B     R2, R2
+    8432:	43 10       	MOV       R4, #3
+    8434:	29 dd       	LSR       R5, R1, R4
+    8436:	58 28       	ADD       R5, #8
+    8438:	2a 7a       	LSL       R5, #2
+    843a:	58 e9       	LD.W      R3, [R0 + R5]
+    843c:	47 10       	MOV       R4, #7
+    843e:	09 d5       	ANL       R1, R1, R4
+    8440:	0a 7a       	LSL       R1, #2
+    8442:	4f 10       	MOV       R4, #15
+    8444:	64 da       	LSL       R4, R4, R1
+    8446:	44 68       	NOT       R4, R4
+    8448:	e4 d4       	ANL       R4, R4, R3
+    844a:	4a da       	LSL       R1, R2, R1
+    844c:	4c d6       	ORL       R1, R4, R1
+    844e:	41 ef       	ST.W      [R0 + R5], R1
+    8450:	1d 5c       	JMP       LR
+	...
+
+00008454 <INT_All_Enable>:
+INT_All_Enable():
+    8454:	03 45       	LD        R5, [PC + #3]         ;->0x8460  :=0x40200000
+    8456:	00 38       	CMP       R0, #0
+    8458:	06 f1       	JNZ       $+6                   ;->0x8464
+    845a:	28 4e       	CLR       [R5], #0
+    845c:	1d 5c       	JMP       LR
+    845e:	00 00       	NOP      NOP      
+    8460:	00 00 20 40 	.long     0x40200000 ->1075838976
+    8464:	28 4c       	SET       [R5], #0
+    8466:	1d 5c       	JMP       LR
+
+00008468 <INT_Interrupt_Enable>:
+INT_Interrupt_Enable():
+    8468:	0f 38       	CMP       R0, #15
+    846a:	21 f9       	JLS       $+33                  ;->0x84ac
+    846c:	0f 3a       	CMP       R0, #47
+    846e:	11 f9       	JLS       $+17                  ;->0x8490
+    8470:	0f 3c       	CMP       R0, #79
+    8472:	0b f8       	JHI       $+11                  ;->0x8488
+    8474:	00 33       	SUB       R0, #48
+    8476:	06 45       	LD        R5, [PC + #6]         ;->0x848c  :=0x40200000
+    8478:	5d 99       	LD.W      R3, [R5 + #5]
+    847a:	41 10       	MOV       R4, #1
+    847c:	24 da       	LSL       R4, R4, R0
+    847e:	44 68       	NOT       R4, R4
+    8480:	e4 d4       	ANL       R4, R4, R3
+    8482:	01 da       	LSL       R0, R1, R0
+    8484:	04 d6       	ORL       R0, R4, R0
+    8486:	68 a1       	ST.W      [R5 + #5], R0
+    8488:	1d 5c       	JMP       LR
+    848a:	00 00       	NOP      NOP      
+    848c:	00 00 20 40 	.long     0x40200000 ->1075838976
+    8490:	00 31       	SUB       R0, #16
+    8492:	06 45       	LD        R5, [PC + #6]         ;->0x84a8  :=0x40200000
+    8494:	dd 98       	LD.W      R3, [R5 + #3]
+    8496:	41 10       	MOV       R4, #1
+    8498:	24 da       	LSL       R4, R4, R0
+    849a:	44 68       	NOT       R4, R4
+    849c:	e4 d4       	ANL       R4, R4, R3
+    849e:	01 da       	LSL       R0, R1, R0
+    84a0:	04 d6       	ORL       R0, R4, R0
+    84a2:	e8 a0       	ST.W      [R5 + #3], R0
+    84a4:	1d 5c       	JMP       LR
+    84a6:	00 00       	NOP      NOP      
+    84a8:	00 00 20 40 	.long     0x40200000 ->1075838976
+    84ac:	06 45       	LD        R5, [PC + #6]         ;->0x84c4  :=0x40200000
+    84ae:	5d 98       	LD.W      R3, [R5 + #1]
+    84b0:	60 cd       	SUB       R4, R0, #5
+    84b2:	20 12       	MOV       R2, #32
+    84b4:	22 db       	LSL       R4, R2, R4
+    84b6:	44 68       	NOT       R4, R4
+    84b8:	e4 d4       	ANL       R4, R4, R3
+    84ba:	01 da       	LSL       R0, R1, R0
+    84bc:	0c d6       	ORL       R1, R4, R0
+    84be:	69 a0       	ST.W      [R5 + #1], R1
+    84c0:	1d 5c       	JMP       LR
+    84c2:	00 00       	NOP      NOP      
+    84c4:	00 00 20 40 	.long     0x40200000 ->1075838976
+
+000084c8 <OSC_HFCK_Division_Config>:
+OSC_HFCK_Division_Config():
+    84c8:	51 10       	MOV       R5, #1
+    84ca:	ae 7b       	LSL       R5, #30
+    84cc:	45 82       	LD.W      R4, [R5]
+    84ce:	04 7b       	LSL       R0, #20
+    84d0:	03 43       	LD        R3, [PC + #3]         ;->0x84dc  :=0xff0fffff
+    84d2:	e4 d4       	ANL       R4, R4, R3
+    84d4:	20 d7       	ORL       R4, R0, R4
+    84d6:	54 85       	ST.W      [R5], R4
+    84d8:	1d 5c       	JMP       LR
+    84da:	00 00       	NOP      NOP      
+    84dc:	ff ff 0f ff 	.long     0xff0fffff ->-15728641
+
+000084e0 <OSC_SCK_Division_Config>:
+OSC_SCK_Division_Config():
+    84e0:	51 10       	MOV       R5, #1
+    84e2:	ae 7b       	LSL       R5, #30
+    84e4:	45 82       	LD.W      R4, [R5]
+    84e6:	00 7b       	LSL       R0, #16
+    84e8:	03 43       	LD        R3, [PC + #3]         ;->0x84f4  :=0xfff8ffff
+    84ea:	e4 d4       	ANL       R4, R4, R3
+    84ec:	20 d7       	ORL       R4, R0, R4
+    84ee:	54 85       	ST.W      [R5], R4
+    84f0:	1d 5c       	JMP       LR
+    84f2:	00 00       	NOP      NOP      
+    84f4:	ff ff f8 ff 	.long     0xfff8ffff ->-458753
+
+000084f8 <OSC_PLL_Input_Source_Config>:
+OSC_PLL_Input_Source_Config():
+    84f8:	51 10       	MOV       R5, #1
+    84fa:	ae 7b       	LSL       R5, #30
+    84fc:	00 38       	CMP       R0, #0
+    84fe:	03 f1       	JNZ       $+3                   ;->0x8504
+    8500:	ac 4e       	CLR       [R5], #12
+    8502:	1d 5c       	JMP       LR
+    8504:	ac 4c       	SET       [R5], #12
+    8506:	1d 5c       	JMP       LR
+
+00008508 <OSC_HFCK_Source_Config>:
+OSC_HFCK_Source_Config():
+    8508:	51 10       	MOV       R5, #1
+    850a:	ae 7b       	LSL       R5, #30
+    850c:	45 82       	LD.W      R4, [R5]
+    850e:	81 7a       	LSL       R0, #9
+    8510:	03 43       	LD        R3, [PC + #3]         ;->0x851c  :=0xfffff1ff
+    8512:	e4 d4       	ANL       R4, R4, R3
+    8514:	20 d7       	ORL       R4, R0, R4
+    8516:	54 85       	ST.W      [R5], R4
+    8518:	1d 5c       	JMP       LR
+    851a:	00 00       	NOP      NOP      
+    851c:	ff f1 ff ff 	.long     0xfffff1ff ->-3585
+
+00008520 <OSC_HFCK_Enable>:
+OSC_HFCK_Enable():
+    8520:	51 10       	MOV       R5, #1
+    8522:	ae 7b       	LSL       R5, #30
+    8524:	00 38       	CMP       R0, #0
+    8526:	03 f1       	JNZ       $+3                   ;->0x852c
+    8528:	a8 4e       	CLR       [R5], #8
+    852a:	1d 5c       	JMP       LR
+    852c:	a8 4c       	SET       [R5], #8
+    852e:	1d 5c       	JMP       LR
+
+00008530 <OSC_SCK_Source_Config>:
+OSC_SCK_Source_Config():
+    8530:	51 10       	MOV       R5, #1
+    8532:	ae 7b       	LSL       R5, #30
+    8534:	45 82       	LD.W      R4, [R5]
+    8536:	00 c2       	ADD       R0, R0, R0
+    8538:	3e 10       	MOV       R3, #14
+    853a:	33 68       	NOT       R3, R3
+    853c:	e4 d4       	ANL       R4, R4, R3
+    853e:	20 d7       	ORL       R4, R0, R4
+    8540:	54 85       	ST.W      [R5], R4
+    8542:	1d 5c       	JMP       LR
+
+00008544 <OSC_PLL_Multiple_Value_Select>:
+OSC_PLL_Multiple_Value_Select():
+    8544:	10 45       	LD        R5, [PC + #16]        ;->0x8584  :=0x40002580
+    8546:	45 82       	LD.W      R4, [R5]
+    8548:	02 7a       	LSL       R0, #2
+    854a:	10 43       	LD        R3, [PC + #16]        ;->0x8588  :=0xffff0003
+    854c:	e4 d4       	ANL       R4, R4, R3
+    854e:	20 d7       	ORL       R4, R0, R4
+    8550:	54 85       	ST.W      [R5], R4
+    8552:	45 82       	LD.W      R4, [R5]
+    8554:	08 7b       	LSL       R1, #16
+    8556:	0e 43       	LD        R3, [PC + #14]        ;->0x858c  :=0xfff0ffff
+    8558:	e4 d4       	ANL       R4, R4, R3
+    855a:	21 d7       	ORL       R4, R1, R4
+    855c:	54 85       	ST.W      [R5], R4
+    855e:	28 38       	CMP       R2, #8
+    8560:	18 f0       	JZ        $+24                  ;->0x8590
+    8562:	24 38       	CMP       R2, #4
+    8564:	22 f0       	JZ        $+34                  ;->0x85a8
+    8566:	22 38       	CMP       R2, #2
+    8568:	2c f0       	JZ        $+44                  ;->0x85c0
+    856a:	40 10       	MOV       R4, #0
+    856c:	21 38       	CMP       R2, #1
+    856e:	03 f0       	JZ        $+3                   ;->0x8574
+    8570:	54 11       	MOV       R5, #20
+    8572:	62 db       	LSL       R4, R2, R5
+    8574:	04 45       	LD        R5, [PC + #4]         ;->0x8584  :=0x40002580
+    8576:	35 82       	LD.W      R3, [R5]
+    8578:	1c 4b       	CLR       R3, #20
+    857a:	1d 4b       	CLR       R3, #21
+    857c:	e4 d6       	ORL       R4, R4, R3
+    857e:	54 85       	ST.W      [R5], R4
+    8580:	1d 5c       	JMP       LR
+    8582:	00 00       	NOP      NOP      
+    8584:	80 25 00 40 	.long     0x40002580 ->1073751424
+    8588:	03 00 ff ff 	.long     0xffff0003 ->-65533
+    858c:	ff ff f0 ff 	.long     0xfff0ffff ->-983041
+    8590:	04 44       	LD        R4, [PC + #4]         ;->0x85a0  :=0x300000
+    8592:	05 45       	LD        R5, [PC + #5]         ;->0x85a4  :=0x40002580
+    8594:	35 82       	LD.W      R3, [R5]
+    8596:	1c 4b       	CLR       R3, #20
+    8598:	1d 4b       	CLR       R3, #21
+    859a:	e4 d6       	ORL       R4, R4, R3
+    859c:	54 85       	ST.W      [R5], R4
+    859e:	1d 5c       	JMP       LR
+    85a0:	00 00 30 00 	.long     0x00300000 ->3145728
+    85a4:	80 25 00 40 	.long     0x40002580 ->1073751424
+    85a8:	41 10       	MOV       R4, #1
+    85aa:	25 7b       	LSL       R4, #21
+    85ac:	04 45       	LD        R5, [PC + #4]         ;->0x85bc  :=0x40002580
+    85ae:	35 82       	LD.W      R3, [R5]
+    85b0:	1c 4b       	CLR       R3, #20
+    85b2:	1d 4b       	CLR       R3, #21
+    85b4:	e4 d6       	ORL       R4, R4, R3
+    85b6:	54 85       	ST.W      [R5], R4
+    85b8:	1d 5c       	JMP       LR
+    85ba:	00 00       	NOP      NOP      
+    85bc:	80 25 00 40 	.long     0x40002580 ->1073751424
+    85c0:	41 10       	MOV       R4, #1
+    85c2:	24 7b       	LSL       R4, #20
+    85c4:	04 45       	LD        R5, [PC + #4]         ;->0x85d4  :=0x40002580
+    85c6:	35 82       	LD.W      R3, [R5]
+    85c8:	1c 4b       	CLR       R3, #20
+    85ca:	1d 4b       	CLR       R3, #21
+    85cc:	e4 d6       	ORL       R4, R4, R3
+    85ce:	54 85       	ST.W      [R5], R4
+    85d0:	1d 5c       	JMP       LR
+    85d2:	00 00       	NOP      NOP      
+    85d4:	80 25 00 40 	.long     0x40002580 ->1073751424
+
+000085d8 <OSC_PLL_RST>:
+OSC_PLL_RST():
+    85d8:	02 45       	LD        R5, [PC + #2]         ;->0x85e0  :=0x40002580
+    85da:	28 4c       	SET       [R5], #0
+    85dc:	1d 5c       	JMP       LR
+    85de:	00 00       	NOP      NOP      
+    85e0:	80 25 00 40 	.long     0x40002580 ->1073751424
+
+000085e4 <OSC_PLL_Start_Delay_Config>:
+OSC_PLL_Start_Delay_Config():
+    85e4:	51 10       	MOV       R5, #1
+    85e6:	ae 7b       	LSL       R5, #30
+    85e8:	e5 98       	LD.W      R4, [R5 + #3]
+    85ea:	80 7b       	LSL       R0, #24
+    85ec:	03 43       	LD        R3, [PC + #3]         ;->0x85f8  :=0xf0ffffff
+    85ee:	e4 d4       	ANL       R4, R4, R3
+    85f0:	20 d7       	ORL       R4, R0, R4
+    85f2:	ec a0       	ST.W      [R5 + #3], R4
+    85f4:	1d 5c       	JMP       LR
+    85f6:	00 00       	NOP      NOP      
+    85f8:	ff ff ff f0 	.long     0xf0ffffff ->-251658241
+
+000085fc <OSC_PLL_Software_Enable>:
+OSC_PLL_Software_Enable():
+    85fc:	03 45       	LD        R5, [PC + #3]         ;->0x8608  :=0x4000000c
+    85fe:	00 38       	CMP       R0, #0
+    8600:	06 f1       	JNZ       $+6                   ;->0x860c
+    8602:	2c 4e       	CLR       [R5], #4
+    8604:	1d 5c       	JMP       LR
+    8606:	00 00       	NOP      NOP      
+    8608:	0c 00 00 40 	.long     0x4000000c ->1073741836
+    860c:	2c 4c       	SET       [R5], #4
+    860e:	1d 5c       	JMP       LR
+
+00008610 <OSC_INTHF_Software_Enable>:
+OSC_INTHF_Software_Enable():
+    8610:	03 45       	LD        R5, [PC + #3]         ;->0x861c  :=0x4000000c
+    8612:	00 38       	CMP       R0, #0
+    8614:	06 f1       	JNZ       $+6                   ;->0x8620
+    8616:	29 4e       	CLR       [R5], #1
+    8618:	1d 5c       	JMP       LR
+    861a:	00 00       	NOP      NOP      
+    861c:	0c 00 00 40 	.long     0x4000000c ->1073741836
+    8620:	29 4c       	SET       [R5], #1
+    8622:	1d 5c       	JMP       LR
+
+00008624 <OSC_Get_PLL_INT_Flag>:
+OSC_Get_PLL_INT_Flag():
+    8624:	51 10       	MOV       R5, #1
+    8626:	ae 7b       	LSL       R5, #30
+    8628:	85 98       	LD.W      R0, [R5 + #2]
+    862a:	04 7c       	LSR       R0, #4
+    862c:	51 10       	MOV       R5, #1
+    862e:	40 d5       	ANL       R0, R0, R5
+    8630:	1d 5c       	JMP       LR
+
+00008632 <OSC_Get_INTHF_INT_Flag>:
+OSC_Get_INTHF_INT_Flag():
+    8632:	51 10       	MOV       R5, #1
+    8634:	ae 7b       	LSL       R5, #30
+    8636:	85 98       	LD.W      R0, [R5 + #2]
+    8638:	01 7c       	LSR       R0, #1
+    863a:	51 10       	MOV       R5, #1
+    863c:	40 d5       	ANL       R0, R0, R5
+    863e:	1d 5c       	JMP       LR
+
+00008640 <PCLK_CTL0_Peripheral_Clock_Enable>:
+PCLK_CTL0_Peripheral_Clock_Enable():
+    8640:	04 45       	LD        R5, [PC + #4]         ;->0x8650  :=0x40002640
+    8642:	45 82       	LD.W      R4, [R5]
+    8644:	10 38       	CMP       R1, #0
+    8646:	07 f1       	JNZ       $+7                   ;->0x8654
+    8648:	00 68       	NOT       R0, R0
+    864a:	00 d5       	ANL       R0, R0, R4
+    864c:	50 85       	ST.W      [R5], R0
+    864e:	1d 5c       	JMP       LR
+    8650:	40 26 00 40 	.long     0x40002640 ->1073751616
+    8654:	00 d7       	ORL       R0, R0, R4
+    8656:	50 85       	ST.W      [R5], R0
+    8658:	1d 5c       	JMP       LR
+	...
+
+0000865c <PCLK_CTL1_Peripheral_Clock_Enable>:
+PCLK_CTL1_Peripheral_Clock_Enable():
+    865c:	04 45       	LD        R5, [PC + #4]         ;->0x866c  :=0x40002640
+    865e:	65 98       	LD.W      R4, [R5 + #1]
+    8660:	10 38       	CMP       R1, #0
+    8662:	07 f1       	JNZ       $+7                   ;->0x8670
+    8664:	00 68       	NOT       R0, R0
+    8666:	00 d5       	ANL       R0, R0, R4
+    8668:	68 a0       	ST.W      [R5 + #1], R0
+    866a:	1d 5c       	JMP       LR
+    866c:	40 26 00 40 	.long     0x40002640 ->1073751616
+    8670:	00 d7       	ORL       R0, R0, R4
+    8672:	68 a0       	ST.W      [R5 + #1], R0
+    8674:	1d 5c       	JMP       LR
+	...
+
+00008678 <PCLK_CTL2_Peripheral_Clock_Enable>:
+PCLK_CTL2_Peripheral_Clock_Enable():
+    8678:	04 45       	LD        R5, [PC + #4]         ;->0x8688  :=0x40002640
+    867a:	a5 98       	LD.W      R4, [R5 + #2]
+    867c:	10 38       	CMP       R1, #0
+    867e:	07 f1       	JNZ       $+7                   ;->0x868c
+    8680:	00 68       	NOT       R0, R0
+    8682:	00 d5       	ANL       R0, R0, R4
+    8684:	a8 a0       	ST.W      [R5 + #2], R0
+    8686:	1d 5c       	JMP       LR
+    8688:	40 26 00 40 	.long     0x40002640 ->1073751616
+    868c:	00 d7       	ORL       R0, R0, R4
+    868e:	a8 a0       	ST.W      [R5 + #2], R0
+    8690:	1d 5c       	JMP       LR
+	...
+
+00008694 <RST_CTL0_Peripheral_Reset_Enable>:
+RST_CTL0_Peripheral_Reset_Enable():
+    8694:	04 45       	LD        R5, [PC + #4]         ;->0x86a4  :=0x40001500
+    8696:	45 82       	LD.W      R4, [R5]
+    8698:	10 38       	CMP       R1, #0
+    869a:	07 f1       	JNZ       $+7                   ;->0x86a8
+    869c:	00 68       	NOT       R0, R0
+    869e:	00 d5       	ANL       R0, R0, R4
+    86a0:	50 85       	ST.W      [R5], R0
+    86a2:	1d 5c       	JMP       LR
+    86a4:	00 15 00 40 	.long     0x40001500 ->1073747200
+    86a8:	00 d7       	ORL       R0, R0, R4
+    86aa:	50 85       	ST.W      [R5], R0
+    86ac:	1d 5c       	JMP       LR
+	...
+
+000086b0 <RST_CTL1_Peripheral_Reset_Enable>:
+RST_CTL1_Peripheral_Reset_Enable():
+    86b0:	04 45       	LD        R5, [PC + #4]         ;->0x86c0  :=0x40001500
+    86b2:	65 98       	LD.W      R4, [R5 + #1]
+    86b4:	10 38       	CMP       R1, #0
+    86b6:	07 f1       	JNZ       $+7                   ;->0x86c4
+    86b8:	00 68       	NOT       R0, R0
+    86ba:	00 d5       	ANL       R0, R0, R4
+    86bc:	68 a0       	ST.W      [R5 + #1], R0
+    86be:	1d 5c       	JMP       LR
+    86c0:	00 15 00 40 	.long     0x40001500 ->1073747200
+    86c4:	00 d7       	ORL       R0, R0, R4
+    86c6:	68 a0       	ST.W      [R5 + #1], R0
+    86c8:	1d 5c       	JMP       LR
+	...
+
+000086cc <RST_CTL2_Peripheral_Reset_Enable>:
+RST_CTL2_Peripheral_Reset_Enable():
+    86cc:	04 45       	LD        R5, [PC + #4]         ;->0x86dc  :=0x40001500
+    86ce:	a5 98       	LD.W      R4, [R5 + #2]
+    86d0:	10 38       	CMP       R1, #0
+    86d2:	07 f1       	JNZ       $+7                   ;->0x86e0
+    86d4:	00 68       	NOT       R0, R0
+    86d6:	00 d5       	ANL       R0, R0, R4
+    86d8:	a8 a0       	ST.W      [R5 + #2], R0
+    86da:	1d 5c       	JMP       LR
+    86dc:	00 15 00 40 	.long     0x40001500 ->1073747200
+    86e0:	00 d7       	ORL       R0, R0, R4
+    86e2:	a8 a0       	ST.W      [R5 + #2], R0
+    86e4:	1d 5c       	JMP       LR
+	...
+
+000086e8 <USART_Reset>:
+USART_Reset():
+    86e8:	83 5f       	PUSH      {R6-R7,LR}
+    86ea:	c0 58       	MOV       R6, R0
+    86ec:	0d 45       	LD        R5, [PC + #13]        ;->0x8720  :=0x40000980
+    86ee:	05 70       	CMP       R0, R5
+    86f0:	3c f0       	JZ        $+60                  ;->0x8768
+    86f2:	0d 45       	LD        R5, [PC + #13]        ;->0x8724  :=0x40000a00
+    86f4:	05 70       	CMP       R0, R5
+    86f6:	48 f0       	JZ        $+72                  ;->0x8786
+    86f8:	0c 45       	LD        R5, [PC + #12]        ;->0x8728  :=0x40000a80
+    86fa:	05 70       	CMP       R0, R5
+    86fc:	54 f0       	JZ        $+84                  ;->0x87a4
+    86fe:	0c 45       	LD        R5, [PC + #12]        ;->0x872c  :=0x40000b00
+    8700:	05 70       	CMP       R0, R5
+    8702:	60 f0       	JZ        $+96                  ;->0x87c2
+    8704:	0b 45       	LD        R5, [PC + #11]        ;->0x8730  :=0x40000b80
+    8706:	05 70       	CMP       R0, R5
+    8708:	6c f0       	JZ        $+108                 ;->0x87e0
+    870a:	0b 45       	LD        R5, [PC + #11]        ;->0x8734  :=0x40001e80
+    870c:	65 70       	CMP       R6, R5
+    870e:	78 f0       	JZ        $+120                 ;->0x87fe
+    8710:	0a 45       	LD        R5, [PC + #10]        ;->0x8738  :=0x40001f00
+    8712:	65 70       	CMP       R6, R5
+    8714:	02 f1       	JNZ       $+2                   ;->0x8718
+    8716:	83 04       	SJMP      $+131                 ;->0x881c
+    8718:	09 45       	LD        R5, [PC + #9]         ;->0x873c  :=0x40001f80
+    871a:	65 70       	CMP       R6, R5
+    871c:	12 f0       	JZ        $+18                  ;->0x8740
+    871e:	83 5e       	POP       {R6-R7,PC}
+    8720:	80 09 00 40 	.long     0x40000980 ->1073744256
+    8724:	00 0a 00 40 	.long     0x40000a00 ->1073744384
+    8728:	80 0a 00 40 	.long     0x40000a80 ->1073744512
+    872c:	00 0b 00 40 	.long     0x40000b00 ->1073744640
+    8730:	80 0b 00 40 	.long     0x40000b80 ->1073744768
+    8734:	80 1e 00 40 	.long     0x40001e80 ->1073749632
+    8738:	00 1f 00 40 	.long     0x40001f00 ->1073749760
+    873c:	80 1f 00 40 	.long     0x40001f80 ->1073749888
+    8740:	01 10       	MOV       R0, #1
+    8742:	87 7b       	LSL       R0, #31
+    8744:	11 10       	MOV       R1, #1
+    8746:	07 46       	LD        R6, [PC + #7]         ;->0x8760  :=0x86cc
+    8748:	06 5c       	LJMP      R6
+    874a:	01 10       	MOV       R0, #1
+    874c:	87 7b       	LSL       R0, #31
+    874e:	10 10       	MOV       R1, #0
+    8750:	06 5c       	LJMP      R6
+    8752:	01 10       	MOV       R0, #1
+    8754:	87 7b       	LSL       R0, #31
+    8756:	11 10       	MOV       R1, #1
+    8758:	03 45       	LD        R5, [PC + #3]         ;->0x8764  :=0x8678
+    875a:	05 5c       	LJMP      R5
+    875c:	83 5e       	POP       {R6-R7,PC}
+    875e:	00 00       	NOP      NOP      
+    8760:	cc 86 00 00 	.long     0x000086cc ->34508
+    8764:	78 86 00 00 	.long     0x00008678 ->34424
+    8768:	01 10       	MOV       R0, #1
+    876a:	03 7b       	LSL       R0, #19
+    876c:	11 10       	MOV       R1, #1
+    876e:	34 47       	LD        R7, [PC + #52]        ;->0x883c  :=0x86b0
+    8770:	07 5c       	LJMP      R7
+    8772:	01 10       	MOV       R0, #1
+    8774:	03 7b       	LSL       R0, #19
+    8776:	10 10       	MOV       R1, #0
+    8778:	07 5c       	LJMP      R7
+    877a:	01 10       	MOV       R0, #1
+    877c:	03 7b       	LSL       R0, #19
+    877e:	11 10       	MOV       R1, #1
+    8780:	30 45       	LD        R5, [PC + #48]        ;->0x8840  :=0x865c
+    8782:	05 5c       	LJMP      R5
+    8784:	c3 07       	SJMP      $-61                  ;->0x870a
+    8786:	01 10       	MOV       R0, #1
+    8788:	04 7b       	LSL       R0, #20
+    878a:	11 10       	MOV       R1, #1
+    878c:	2c 47       	LD        R7, [PC + #44]        ;->0x883c  :=0x86b0
+    878e:	07 5c       	LJMP      R7
+    8790:	01 10       	MOV       R0, #1
+    8792:	04 7b       	LSL       R0, #20
+    8794:	10 10       	MOV       R1, #0
+    8796:	07 5c       	LJMP      R7
+    8798:	01 10       	MOV       R0, #1
+    879a:	04 7b       	LSL       R0, #20
+    879c:	11 10       	MOV       R1, #1
+    879e:	29 45       	LD        R5, [PC + #41]        ;->0x8840  :=0x865c
+    87a0:	05 5c       	LJMP      R5
+    87a2:	b4 07       	SJMP      $-76                  ;->0x870a
+    87a4:	01 10       	MOV       R0, #1
+    87a6:	05 7b       	LSL       R0, #21
+    87a8:	11 10       	MOV       R1, #1
+    87aa:	25 47       	LD        R7, [PC + #37]        ;->0x883c  :=0x86b0
+    87ac:	07 5c       	LJMP      R7
+    87ae:	01 10       	MOV       R0, #1
+    87b0:	05 7b       	LSL       R0, #21
+    87b2:	10 10       	MOV       R1, #0
+    87b4:	07 5c       	LJMP      R7
+    87b6:	01 10       	MOV       R0, #1
+    87b8:	05 7b       	LSL       R0, #21
+    87ba:	11 10       	MOV       R1, #1
+    87bc:	21 45       	LD        R5, [PC + #33]        ;->0x8840  :=0x865c
+    87be:	05 5c       	LJMP      R5
+    87c0:	a8 07       	SJMP      $-88                  ;->0x8710
+    87c2:	01 10       	MOV       R0, #1
+    87c4:	06 7b       	LSL       R0, #22
+    87c6:	11 10       	MOV       R1, #1
+    87c8:	1d 46       	LD        R6, [PC + #29]        ;->0x883c  :=0x86b0
+    87ca:	06 5c       	LJMP      R6
+    87cc:	01 10       	MOV       R0, #1
+    87ce:	06 7b       	LSL       R0, #22
+    87d0:	10 10       	MOV       R1, #0
+    87d2:	06 5c       	LJMP      R6
+    87d4:	01 10       	MOV       R0, #1
+    87d6:	06 7b       	LSL       R0, #22
+    87d8:	11 10       	MOV       R1, #1
+    87da:	1a 45       	LD        R5, [PC + #26]        ;->0x8840  :=0x865c
+    87dc:	05 5c       	LJMP      R5
+    87de:	a0 07       	SJMP      $-96                  ;->0x871e
+    87e0:	01 10       	MOV       R0, #1
+    87e2:	07 7b       	LSL       R0, #23
+    87e4:	11 10       	MOV       R1, #1
+    87e6:	16 46       	LD        R6, [PC + #22]        ;->0x883c  :=0x86b0
+    87e8:	06 5c       	LJMP      R6
+    87ea:	01 10       	MOV       R0, #1
+    87ec:	07 7b       	LSL       R0, #23
+    87ee:	10 10       	MOV       R1, #0
+    87f0:	06 5c       	LJMP      R6
+    87f2:	01 10       	MOV       R0, #1
+    87f4:	07 7b       	LSL       R0, #23
+    87f6:	11 10       	MOV       R1, #1
+    87f8:	12 45       	LD        R5, [PC + #18]        ;->0x8840  :=0x865c
+    87fa:	05 5c       	LJMP      R5
+    87fc:	91 07       	SJMP      $-111                 ;->0x871e
+    87fe:	01 10       	MOV       R0, #1
+    8800:	85 7b       	LSL       R0, #29
+    8802:	11 10       	MOV       R1, #1
+    8804:	10 46       	LD        R6, [PC + #16]        ;->0x8844  :=0x86cc
+    8806:	06 5c       	LJMP      R6
+    8808:	01 10       	MOV       R0, #1
+    880a:	85 7b       	LSL       R0, #29
+    880c:	10 10       	MOV       R1, #0
+    880e:	06 5c       	LJMP      R6
+    8810:	01 10       	MOV       R0, #1
+    8812:	85 7b       	LSL       R0, #29
+    8814:	11 10       	MOV       R1, #1
+    8816:	0d 45       	LD        R5, [PC + #13]        ;->0x8848  :=0x8678
+    8818:	05 5c       	LJMP      R5
+    881a:	82 07       	SJMP      $-126                 ;->0x871e
+    881c:	01 10       	MOV       R0, #1
+    881e:	86 7b       	LSL       R0, #30
+    8820:	11 10       	MOV       R1, #1
+    8822:	09 46       	LD        R6, [PC + #9]         ;->0x8844  :=0x86cc
+    8824:	06 5c       	LJMP      R6
+    8826:	01 10       	MOV       R0, #1
+    8828:	86 7b       	LSL       R0, #30
+    882a:	10 10       	MOV       R1, #0
+    882c:	06 5c       	LJMP      R6
+    882e:	01 10       	MOV       R0, #1
+    8830:	86 7b       	LSL       R0, #30
+    8832:	11 10       	MOV       R1, #1
+    8834:	05 45       	LD        R5, [PC + #5]         ;->0x8848  :=0x8678
+    8836:	05 5c       	LJMP      R5
+    8838:	73 07       	SJMP      $-141                 ;->0x871e
+    883a:	00 00       	NOP      NOP      
+    883c:	b0 86 00 00 	.long     0x000086b0 ->34480
+    8840:	5c 86 00 00 	.long     0x0000865c ->34396
+    8844:	cc 86 00 00 	.long     0x000086cc ->34508
+    8848:	78 86 00 00 	.long     0x00008678 ->34424
+
+0000884c <USART_Configuration>:
+USART_Configuration():
+    884c:	30 82       	LD.W      R3, [R0]
+    884e:	51 98       	LD.W      R2, [R1 + #1]
+    8850:	41 82       	LD.W      R4, [R1]
+    8852:	2a d7       	ORL       R5, R2, R4
+    8854:	91 98       	LD.W      R2, [R1 + #2]
+    8856:	ad d6       	ORL       R5, R5, R2
+    8858:	e1 98       	LD.W      R4, [R1 + #3]
+    885a:	2d d7       	ORL       R5, R5, R4
+    885c:	51 99       	LD.W      R2, [R1 + #5]
+    885e:	ad d6       	ORL       R5, R5, R2
+    8860:	21 99       	LD.W      R4, [R1 + #4]
+    8862:	2d d7       	ORL       R5, R5, R4
+    8864:	d1 99       	LD.W      R2, [R1 + #7]
+    8866:	ad d6       	ORL       R5, R5, R2
+    8868:	21 9a       	LD.W      R4, [R1 + #8]
+    886a:	2d d7       	ORL       R5, R5, R4
+    886c:	91 99       	LD.W      R2, [R1 + #6]
+    886e:	ad d6       	ORL       R5, R5, R2
+    8870:	61 9a       	LD.W      R4, [R1 + #9]
+    8872:	2d d7       	ORL       R5, R5, R4
+    8874:	91 9a       	LD.W      R2, [R1 + #10]
+    8876:	ad d6       	ORL       R5, R5, R2
+    8878:	a1 ad       	LD.H      R4, [R1 + #22]
+    887a:	2d d7       	ORL       R5, R5, R4
+    887c:	09 44       	LD        R4, [PC + #9]         ;->0x88a0  :=0xfcca3eff
+    887e:	23 d5       	ANL       R4, R3, R4
+    8880:	2d d7       	ORL       R5, R5, R4
+    8882:	05 85       	ST.W      [R0], R5
+    8884:	60 98       	LD.W      R4, [R0 + #1]
+    8886:	08 45       	LD        R5, [PC + #8]         ;->0x88a4  :=0xff000000
+    8888:	6c d5       	ANL       R5, R4, R5
+    888a:	e1 ad       	LD.H      R4, [R1 + #23]
+    888c:	2d d7       	ORL       R5, R5, R4
+    888e:	21 ae       	LD.H      R4, [R1 + #24]
+    8890:	20 7b       	LSL       R4, #16
+    8892:	2d d7       	ORL       R5, R5, R4
+    8894:	61 ae       	LD.H      R4, [R1 + #25]
+    8896:	24 7b       	LSL       R4, #20
+    8898:	2d d7       	ORL       R5, R5, R4
+    889a:	45 a0       	ST.W      [R0 + #1], R5
+    889c:	1d 5c       	JMP       LR
+    889e:	00 00       	NOP      NOP      
+    88a0:	ff 3e ca fc 	.long     0xfcca3eff ->-53854465
+    88a4:	00 00 00 ff 	.long     0xff000000 ->-16777216
+
+000088a8 <USART_Struct_Init>:
+USART_Struct_Init():
+    88a8:	50 10       	MOV       R5, #0
+    88aa:	05 85       	ST.W      [R0], R5
+    88ac:	45 a0       	ST.W      [R0 + #1], R5
+    88ae:	41 10       	MOV       R4, #1
+    88b0:	a7 7a       	LSL       R4, #15
+    88b2:	84 a0       	ST.W      [R0 + #2], R4
+    88b4:	c5 a0       	ST.W      [R0 + #3], R5
+    88b6:	05 a1       	ST.W      [R0 + #4], R5
+    88b8:	45 a1       	ST.W      [R0 + #5], R5
+    88ba:	85 a1       	ST.W      [R0 + #6], R5
+    88bc:	c5 a1       	ST.W      [R0 + #7], R5
+    88be:	05 a2       	ST.W      [R0 + #8], R5
+    88c0:	45 a2       	ST.W      [R0 + #9], R5
+    88c2:	85 a2       	ST.W      [R0 + #10], R5
+    88c4:	85 b5       	ST.H      [R0 + #22], R5
+    88c6:	41 10       	MOV       R4, #1
+    88c8:	c4 b5       	ST.H      [R0 + #23], R4
+    88ca:	05 b6       	ST.H      [R0 + #24], R5
+    88cc:	44 b6       	ST.H      [R0 + #25], R4
+    88ce:	1d 5c       	JMP       LR
+
+000088d0 <USART_Cmd>:
+USART_Cmd():
+    88d0:	10 38       	CMP       R1, #0
+    88d2:	03 f1       	JNZ       $+3                   ;->0x88d8
+    88d4:	00 4e       	CLR       [R0], #0
+    88d6:	1d 5c       	JMP       LR
+    88d8:	00 4c       	SET       [R0], #0
+    88da:	1d 5c       	JMP       LR
+
+000088dc <USART_SendData>:
+USART_SendData():
+    88dc:	11 d1       	ZXT.B     R1, R1
+    88de:	c1 a0       	ST.W      [R0 + #3], R1
+    88e0:	1d 5c       	JMP       LR
+
+000088e2 <USART_RDR_INT_Enable>:
+USART_RDR_INT_Enable():
+    88e2:	04 29       	ADD       R0, #20
+    88e4:	10 38       	CMP       R1, #0
+    88e6:	03 f1       	JNZ       $+3                   ;->0x88ec
+    88e8:	81 4e       	CLR       [R0], #9
+    88ea:	1d 5c       	JMP       LR
+    88ec:	81 4c       	SET       [R0], #9
+    88ee:	1d 5c       	JMP       LR
+
+000088f0 <USART_Get_Receive_BUFR_Ready_Flag>:
+USART_Get_Receive_BUFR_Ready_Flag():
+    88f0:	80 98       	LD.W      R0, [R0 + #2]
+    88f2:	83 7c       	LSR       R0, #11
+    88f4:	51 10       	MOV       R5, #1
+    88f6:	40 d5       	ANL       R0, R0, R5
+    88f8:	1d 5c       	JMP       LR
+
+000088fa <USART_Get_Transmitter_Empty_Flag>:
+USART_Get_Transmitter_Empty_Flag():
+    88fa:	80 98       	LD.W      R0, [R0 + #2]
+    88fc:	85 7c       	LSR       R0, #13
+    88fe:	51 10       	MOV       R5, #1
+    8900:	40 d5       	ANL       R0, R0, R5
+    8902:	1d 5c       	JMP       LR
+
+00008904 <USART_Clear_Transmit_BUFR_INT_Flag>:
+USART_Clear_Transmit_BUFR_INT_Flag():
+    8904:	58 10       	MOV       R5, #8
+    8906:	58 c3       	ADD       R3, R0, R5
+    8908:	9a 4c       	SET       [R3], #10
+    890a:	41 10       	MOV       R4, #1
+    890c:	a4 7a       	LSL       R4, #12
+    890e:	a8 98       	LD.W      R5, [R0 + #2]
+    8910:	2d d5       	ANL       R5, R5, R4
+    8912:	fe f0       	JZ        $-2                   ;->0x890e
+    8914:	9a 4e       	CLR       [R3], #10
+    8916:	1d 5c       	JMP       LR
+
+00008918 <startup>:
+startup():
+    8918:	2d 5d       	PUSH      LR
+    891a:	12 45       	LD        R5, [PC + #18]        ;->0x8960  :=0x10000000
+    891c:	12 41       	LD        R1, [PC + #18]        ;->0x8964  :=0x10000004
+    891e:	15 70       	CMP       R1, R5
+    8920:	0d f9       	JLS       $+13                  ;->0x893a
+    8922:	12 44       	LD        R4, [PC + #18]        ;->0x8968  :=0x8cb4
+    8924:	12 43       	LD        R3, [PC + #18]        ;->0x896c  :=0x10000004
+    8926:	13 42       	LD        R2, [PC + #19]        ;->0x8970  :=0x10000007
+    8928:	d2 c6       	SUB       R2, R2, R3
+    892a:	12 7c       	LSR       R2, #2
+    892c:	52 c0       	ADD       R2, R2, #1
+    892e:	12 7a       	LSL       R2, #2
+    8930:	52 c3       	ADD       R2, R2, R5
+    8932:	34 72       	LD.W      R3, [R4++]
+    8934:	53 73       	ST.W      [R5++], R3
+    8936:	52 70       	CMP       R5, R2
+    8938:	fd f1       	JNZ       $-3                   ;->0x8932
+    893a:	0b 45       	LD        R5, [PC + #11]        ;->0x8964  :=0x10000004
+    893c:	0e 44       	LD        R4, [PC + #14]        ;->0x8974  :=0x10000004
+    893e:	41 70       	CMP       R4, R1
+    8940:	0c f9       	JLS       $+12                  ;->0x8958
+    8942:	0e 44       	LD        R4, [PC + #14]        ;->0x8978  :=0x10000008
+    8944:	0e 43       	LD        R3, [PC + #14]        ;->0x897c  :=0x10000007
+    8946:	1b c7       	SUB       R3, R3, R4
+    8948:	1a 7c       	LSR       R3, #2
+    894a:	5b c0       	ADD       R3, R3, #1
+    894c:	1a 7a       	LSL       R3, #2
+    894e:	5b c3       	ADD       R3, R3, R5
+    8950:	40 10       	MOV       R4, #0
+    8952:	54 73       	ST.W      [R5++], R4
+    8954:	53 70       	CMP       R5, R3
+    8956:	fe f1       	JNZ       $-2                   ;->0x8952
+    8958:	0a 45       	LD        R5, [PC + #10]        ;->0x8980  :=0x8b58
+    895a:	05 5c       	LJMP      R5
+    895c:	0d 5d       	POP       LR
+    895e:	1d 5c       	JMP       LR
+    8960:	00 00 00 10 	.long     0x10000000 ->268435456
+    8964:	04 00 00 10 	.long     0x10000004 ->268435460
+    8968:	b4 8c 00 00 	.long     0x00008cb4 ->36020
+    896c:	04 00 00 10 	.long     0x10000004 ->268435460
+    8970:	07 00 00 10 	.long     0x10000007 ->268435463
+    8974:	04 00 00 10 	.long     0x10000004 ->268435460
+    8978:	08 00 00 10 	.long     0x10000008 ->268435464
+    897c:	07 00 00 10 	.long     0x10000007 ->268435463
+    8980:	58 8b 00 00 	.long     0x00008b58 ->35672
+
+00008984 <GPIO_USART>:
+GPIO_USART():
+    8984:	8f 5f       	PUSH      {R6-R9,LR}
+    8986:	12 46       	LD        R6, [PC + #18]        ;->0x89cc  :=0x50000040
+    8988:	81 10       	MOV       R8, #1
+    898a:	c6 7a       	LSL       R8, #14
+    898c:	06 58       	MOV       R0, R6
+    898e:	28 58       	MOV       R1, R8
+    8990:	22 10       	MOV       R2, #2
+    8992:	10 45       	LD        R5, [PC + #16]        ;->0x89d0  :=0x83e2
+    8994:	25 59       	MOV       R9, R5
+    8996:	05 5c       	LJMP      R5
+    8998:	71 10       	MOV       R7, #1
+    899a:	bf 7a       	LSL       R7, #15
+    899c:	06 58       	MOV       R0, R6
+    899e:	27 58       	MOV       R1, R7
+    89a0:	22 10       	MOV       R2, #2
+    89a2:	09 5c       	LJMP      R9
+    89a4:	06 58       	MOV       R0, R6
+    89a6:	1e 10       	MOV       R1, #14
+    89a8:	25 10       	MOV       R2, #5
+    89aa:	0b 45       	LD        R5, [PC + #11]        ;->0x89d4  :=0x842e
+    89ac:	25 59       	MOV       R9, R5
+    89ae:	05 5c       	LJMP      R5
+    89b0:	06 58       	MOV       R0, R6
+    89b2:	1f 10       	MOV       R1, #15
+    89b4:	25 10       	MOV       R2, #5
+    89b6:	09 5c       	LJMP      R9
+    89b8:	06 58       	MOV       R0, R6
+    89ba:	27 58       	MOV       R1, R7
+    89bc:	21 10       	MOV       R2, #1
+    89be:	07 47       	LD        R7, [PC + #7]         ;->0x89d8  :=0x83c4
+    89c0:	07 5c       	LJMP      R7
+    89c2:	06 58       	MOV       R0, R6
+    89c4:	28 58       	MOV       R1, R8
+    89c6:	21 10       	MOV       R2, #1
+    89c8:	07 5c       	LJMP      R7
+    89ca:	8f 5e       	POP       {R6-R9,PC}
+    89cc:	40 00 00 50 	.long     0x50000040 ->1342177344
+    89d0:	e2 83 00 00 	.long     0x000083e2 ->33762
+    89d4:	2e 84 00 00 	.long     0x0000842e ->33838
+    89d8:	c4 83 00 00 	.long     0x000083c4 ->33732
+
+000089dc <USART_Send>:
+USART_Send():
+    89dc:	9f 5f       	PUSH      {R6-R10,LR}
+    89de:	c0 58       	MOV       R6, R0
+    89e0:	20 38       	CMP       R2, #0
+    89e2:	10 f0       	JZ        $+16                  ;->0x8a02
+    89e4:	01 59       	MOV       R8, R1
+    89e6:	52 c2       	ADD       R2, R2, R1
+    89e8:	42 59       	MOV       R10, R2
+    89ea:	07 45       	LD        R5, [PC + #7]         ;->0x8a04  :=0x88dc
+    89ec:	25 59       	MOV       R9, R5
+    89ee:	07 47       	LD        R7, [PC + #7]         ;->0x8a08  :=0x88fa
+    89f0:	06 58       	MOV       R0, R6
+    89f2:	18 76       	LD.B      R1, [R8++]
+    89f4:	09 5c       	LJMP      R9
+    89f6:	06 58       	MOV       R0, R6
+    89f8:	07 5c       	LJMP      R7
+    89fa:	00 38       	CMP       R0, #0
+    89fc:	fd f0       	JZ        $-3                   ;->0x89f6
+    89fe:	8a 70       	CMP       R8, R10
+    8a00:	f8 f1       	JNZ       $-8                   ;->0x89f0
+    8a02:	9f 5e       	POP       {R6-R10,PC}
+    8a04:	dc 88 00 00 	.long     0x000088dc ->35036
+    8a08:	fa 88 00 00 	.long     0x000088fa ->35066
+
+00008a0c <USART_Async_config>:
+USART_Async_config():
+    8a0c:	81 5f       	PUSH      {R6,LR}
+    8a0e:	e4 33       	SUB       SP, #52
+    8a10:	c0 58       	MOV       R6, R0
+    8a12:	0e 58       	MOV       R0, SP
+    8a14:	0f 45       	LD        R5, [PC + #15]        ;->0x8a50  :=0x88a8
+    8a16:	05 5c       	LJMP      R5
+    8a18:	50 10       	MOV       R5, #0
+    8a1a:	e5 85       	ST.W      [SP], R5
+    8a1c:	0e 44       	LD        R4, [PC + #14]        ;->0x8a54  :=0x18000
+    8a1e:	02 24       	ST.W      [SP + #2], R4
+    8a20:	03 25       	ST.W      [SP + #3], R5
+    8a22:	04 25       	ST.W      [SP + #4], R5
+    8a24:	42 10       	MOV       R4, #2
+    8a26:	96 e2       	ST.H      [SP + #22], R4
+    8a28:	48 16       	MOV       R4, #104
+    8a2a:	97 e2       	ST.H      [SP + #23], R4
+    8a2c:	b8 e2       	ST.H      [SP + #24], R5
+    8a2e:	b9 e2       	ST.H      [SP + #25], R5
+    8a30:	06 58       	MOV       R0, R6
+    8a32:	0a 45       	LD        R5, [PC + #10]        ;->0x8a58  :=0x86e8
+    8a34:	05 5c       	LJMP      R5
+    8a36:	06 58       	MOV       R0, R6
+    8a38:	2e 58       	MOV       R1, SP
+    8a3a:	09 45       	LD        R5, [PC + #9]         ;->0x8a5c  :=0x884c
+    8a3c:	05 5c       	LJMP      R5
+    8a3e:	06 58       	MOV       R0, R6
+    8a40:	08 45       	LD        R5, [PC + #8]         ;->0x8a60  :=0x8904
+    8a42:	05 5c       	LJMP      R5
+    8a44:	06 58       	MOV       R0, R6
+    8a46:	11 10       	MOV       R1, #1
+    8a48:	07 45       	LD        R5, [PC + #7]         ;->0x8a64  :=0x88d0
+    8a4a:	05 5c       	LJMP      R5
+    8a4c:	e4 2b       	ADD       SP, #52
+    8a4e:	81 5e       	POP       {R6,PC}
+    8a50:	a8 88 00 00 	.long     0x000088a8 ->34984
+    8a54:	00 80 01 00 	.long     0x00018000 ->98304
+    8a58:	e8 86 00 00 	.long     0x000086e8 ->34536
+    8a5c:	4c 88 00 00 	.long     0x0000884c ->34892
+    8a60:	04 89 00 00 	.long     0x00008904 ->35076
+    8a64:	d0 88 00 00 	.long     0x000088d0 ->35024
+
+00008a68 <USART_ReceiveInt_config>:
+USART_ReceiveInt_config():
+    8a68:	81 5f       	PUSH      {R6,LR}
+    8a6a:	c1 58       	MOV       R6, R1
+    8a6c:	11 10       	MOV       R1, #1
+    8a6e:	06 45       	LD        R5, [PC + #6]         ;->0x8a84  :=0x88e2
+    8a70:	05 5c       	LJMP      R5
+    8a72:	06 58       	MOV       R0, R6
+    8a74:	11 10       	MOV       R1, #1
+    8a76:	05 45       	LD        R5, [PC + #5]         ;->0x8a88  :=0x8468
+    8a78:	05 5c       	LJMP      R5
+    8a7a:	01 10       	MOV       R0, #1
+    8a7c:	04 45       	LD        R5, [PC + #4]         ;->0x8a8c  :=0x8454
+    8a7e:	05 5c       	LJMP      R5
+    8a80:	81 5e       	POP       {R6,PC}
+    8a82:	00 00       	NOP      NOP      
+    8a84:	e2 88 00 00 	.long     0x000088e2 ->35042
+    8a88:	68 84 00 00 	.long     0x00008468 ->33896
+    8a8c:	54 84 00 00 	.long     0x00008454 ->33876
+
+00008a90 <_NMI_exception>:
+_NMI_exception():
+    8a90:	7d 5d       	CLR       PSW, #29
+    8a92:	1d 5c       	JMP       LR
+
+00008a94 <_HardFault_exception>:
+_HardFault_exception():
+    8a94:	7d 5d       	CLR       PSW, #29
+    8a96:	1d 5c       	JMP       LR
+
+00008a98 <_StackFault_exception>:
+_StackFault_exception():
+    8a98:	7d 5d       	CLR       PSW, #29
+    8a9a:	1d 5c       	JMP       LR
+
+00008a9c <_SVC_exception>:
+_SVC_exception():
+    8a9c:	7d 5d       	CLR       PSW, #29
+    8a9e:	1d 5c       	JMP       LR
+
+00008aa0 <_SoftSV_exception>:
+_SoftSV_exception():
+    8aa0:	7d 5d       	CLR       PSW, #29
+    8aa2:	1d 5c       	JMP       LR
+
+00008aa4 <_SysTick_exception>:
+_SysTick_exception():
+    8aa4:	7d 5d       	CLR       PSW, #29
+    8aa6:	1d 5c       	JMP       LR
+
+00008aa8 <_USART2_exception>:
+_USART2_exception():
+    8aa8:	81 5f       	PUSH      {R6,LR}
+    8aaa:	25 5d       	PUSH      R5
+    8aac:	08 46       	LD        R6, [PC + #8]         ;->0x8acc  :=0x40000a80
+    8aae:	06 58       	MOV       R0, R6
+    8ab0:	08 45       	LD        R5, [PC + #8]         ;->0x8ad0  :=0x88f0
+    8ab2:	05 5c       	LJMP      R5
+    8ab4:	00 38       	CMP       R0, #0
+    8ab6:	08 f0       	JZ        $+8                   ;->0x8ac6
+    8ab8:	ee 98       	LD.W      R5, [R6 + #3]
+    8aba:	55 d1       	ZXT.B     R5, R5
+    8abc:	53 3e       	CMP       R5, #99
+    8abe:	0d f0       	JZ        $+13                  ;->0x8ad8
+    8ac0:	40 10       	MOV       R4, #0
+    8ac2:	05 45       	LD        R5, [PC + #5]         ;->0x8ad4  :=0x10000001
+    8ac4:	54 83       	ST.B      [R5], R4
+    8ac6:	7d 5d       	CLR       PSW, #29
+    8ac8:	05 5d       	POP       R5
+    8aca:	81 5e       	POP       {R6,PC}
+    8acc:	80 0a 00 40 	.long     0x40000a80 ->1073744512
+    8ad0:	f0 88 00 00 	.long     0x000088f0 ->35056
+    8ad4:	01 00 00 10 	.long     0x10000001 ->268435457
+    8ad8:	44 10       	MOV       R4, #4
+    8ada:	03 45       	LD        R5, [PC + #3]         ;->0x8ae4  :=0x10000001
+    8adc:	54 83       	ST.B      [R5], R4
+    8ade:	7d 5d       	CLR       PSW, #29
+    8ae0:	05 5d       	POP       R5
+    8ae2:	81 5e       	POP       {R6,PC}
+    8ae4:	01 00 00 10 	.long     0x10000001 ->268435457
+
+00008ae8 <GPIOInit_Output_Config>:
+GPIOInit_Output_Config():
+    8ae8:	87 5f       	PUSH      {R6-R8,LR}
+    8aea:	e8 31       	SUB       SP, #24
+    8aec:	00 59       	MOV       R8, R0
+    8aee:	71 d0       	ZXT.H     R7, R1
+    8af0:	0c 45       	LD        R5, [PC + #12]        ;->0x8b20  :=0x8200
+    8af2:	05 5c       	LJMP      R5
+    8af4:	0e 58       	MOV       R0, SP
+    8af6:	0c 45       	LD        R5, [PC + #12]        ;->0x8b24  :=0x83ac
+    8af8:	05 5c       	LJMP      R5
+    8afa:	e7 85       	ST.W      [SP], R7
+    8afc:	60 10       	MOV       R6, #0
+    8afe:	02 26       	ST.W      [SP + #2], R6
+    8b00:	51 10       	MOV       R5, #1
+    8b02:	01 25       	ST.W      [SP + #1], R5
+    8b04:	04 26       	ST.W      [SP + #4], R6
+    8b06:	05 26       	ST.W      [SP + #5], R6
+    8b08:	08 58       	MOV       R0, R8
+    8b0a:	2e 58       	MOV       R1, SP
+    8b0c:	07 45       	LD        R5, [PC + #7]         ;->0x8b28  :=0x831c
+    8b0e:	05 5c       	LJMP      R5
+    8b10:	08 58       	MOV       R0, R8
+    8b12:	27 58       	MOV       R1, R7
+    8b14:	46 58       	MOV       R2, R6
+    8b16:	06 45       	LD        R5, [PC + #6]         ;->0x8b2c  :=0x840e
+    8b18:	05 5c       	LJMP      R5
+    8b1a:	e8 29       	ADD       SP, #24
+    8b1c:	87 5e       	POP       {R6-R8,PC}
+    8b1e:	00 00       	NOP      NOP      
+    8b20:	00 82 00 00 	.long     0x00008200 ->33280
+    8b24:	ac 83 00 00 	.long     0x000083ac ->33708
+    8b28:	1c 83 00 00 	.long     0x0000831c ->33564
+    8b2c:	0e 84 00 00 	.long     0x0000840e ->33806
+    8b30:	41 50       	JB        [R8], #1
+    8b32:	50 20       	ST.W      [SP + #80], R0
+    8b34:	69 73       	ST.W      [R6++], R9
+    8b36:	20 72       	LD.W      R2, [R0++]
+    8b38:	75 6e       	ASR       R7, R5
+    8b3a:	6e 69       	ANL       R6, SP
+    8b3c:	6e 67       	SUBC      R6, SP
+    8b3e:	0d 0a       	LD.W      R2, [SP + #13]
+    8b40:	00 00       	NOP      NOP      
+    8b42:	00 00       	NOP      NOP      
+    8b44:	49 6e       	ASR       R4, R9
+    8b46:	74 65       	ADDC      R7, R4
+    8b48:	72 72       	LD.W      R7, [R2++]
+    8b4a:	75 70       	CMP       R7, R5
+    8b4c:	20 69       	ANL       R2, R0
+    8b4e:	73 20       	ST.W      [SP + #115], R0
+    8b50:	6f 6b       	XRL       R6, PC
+    8b52:	0d 0a       	LD.W      R2, [SP + #13]
+    8b54:	00 00       	NOP      NOP      
+	...
+
+00008b58 <main>:
+main():
+    8b58:	ff 5f       	PUSH      {R6-R12,LR}
+    8b5a:	e4 30       	SUB       SP, #4
+    8b5c:	20 45       	LD        R5, [PC + #32]        ;->0x8bdc  :=0x8c18
+    8b5e:	05 5c       	LJMP      R5
+    8b60:	20 40       	LD        R0, [PC + #32]        ;->0x8be0  :=0x50000040
+    8b62:	21 41       	LD        R1, [PC + #33]        ;->0x8be4  :=0x700
+    8b64:	21 45       	LD        R5, [PC + #33]        ;->0x8be8  :=0x8ae8
+    8b66:	05 5c       	LJMP      R5
+    8b68:	21 45       	LD        R5, [PC + #33]        ;->0x8bec  :=0x8984
+    8b6a:	05 5c       	LJMP      R5
+    8b6c:	21 46       	LD        R6, [PC + #33]        ;->0x8bf0  :=0x40000a80
+    8b6e:	06 58       	MOV       R0, R6
+    8b70:	21 45       	LD        R5, [PC + #33]        ;->0x8bf4  :=0x8a0c
+    8b72:	05 5c       	LJMP      R5
+    8b74:	56 82       	LD.W      R5, [R6]
+    8b76:	ae 49       	SET       R5, #30
+    8b78:	65 85       	ST.W      [R6], R5
+    8b7a:	06 58       	MOV       R0, R6
+    8b7c:	10 14       	MOV       R1, #64
+    8b7e:	1f 45       	LD        R5, [PC + #31]        ;->0x8bf8  :=0x8a68
+    8b80:	05 5c       	LJMP      R5
+    8b82:	1f 47       	LD        R7, [PC + #31]        ;->0x8bfc  :=0x8424
+    8b84:	1f 45       	LD        R5, [PC + #31]        ;->0x8c00  :=0x89dc
+    8b86:	05 59       	MOV       R8, R5
+    8b88:	1f 45       	LD        R5, [PC + #31]        ;->0x8c04  :=0x10000000
+    8b8a:	45 59       	MOV       R10, R5
+    8b8c:	1f 45       	LD        R5, [PC + #31]        ;->0x8c08  :=0x10000001
+    8b8e:	65 59       	MOV       R11, R5
+    8b90:	1f 45       	LD        R5, [PC + #31]        ;->0x8c0c  :=0x2fffff
+    8b92:	25 59       	MOV       R9, R5
+    8b94:	88 59       	MOV       R12, R8
+    8b96:	13 40       	LD        R0, [PC + #19]        ;->0x8be0  :=0x50000040
+    8b98:	1f 1f       	MOV       R1, #255
+    8b9a:	49 c0       	ADD       R1, R1, #1
+    8b9c:	07 5c       	LJMP      R7
+    8b9e:	11 40       	LD        R0, [PC + #17]        ;->0x8be0  :=0x50000040
+    8ba0:	11 10       	MOV       R1, #1
+    8ba2:	89 7a       	LSL       R1, #9
+    8ba4:	07 5c       	LJMP      R7
+    8ba6:	0f 40       	LD        R0, [PC + #15]        ;->0x8be0  :=0x50000040
+    8ba8:	11 10       	MOV       R1, #1
+    8baa:	8a 7a       	LSL       R1, #10
+    8bac:	07 5c       	LJMP      R7
+    8bae:	e9 85       	ST.W      [SP], R9
+    8bb0:	6e 82       	LD.W      R6, [SP]
+    8bb2:	6e cc       	SUB       R5, R6, #1
+    8bb4:	e5 85       	ST.W      [SP], R5
+    8bb6:	60 38       	CMP       R6, #0
+    8bb8:	fc f1       	JNZ       $-4                   ;->0x8bb0
+    8bba:	0e 40       	LD        R0, [PC + #14]        ;->0x8bf0  :=0x40000a80
+    8bbc:	15 41       	LD        R1, [PC + #21]        ;->0x8c10  :=0x8b30
+    8bbe:	21 11       	MOV       R2, #17
+    8bc0:	08 5c       	LJMP      R8
+    8bc2:	5a 80       	LD.B      R5, [R10]
+    8bc4:	55 3e       	CMP       R5, #101
+    8bc6:	e8 f1       	JNZ       $-24                  ;->0x8b96
+    8bc8:	5b 80       	LD.B      R5, [R11]
+    8bca:	54 38       	CMP       R5, #4
+    8bcc:	e5 f1       	JNZ       $-27                  ;->0x8b96
+    8bce:	0f 45       	LD        R5, [PC + #15]        ;->0x8c08  :=0x10000001
+    8bd0:	56 83       	ST.B      [R5], R6
+    8bd2:	08 40       	LD        R0, [PC + #8]         ;->0x8bf0  :=0x40000a80
+    8bd4:	10 41       	LD        R1, [PC + #16]        ;->0x8c14  :=0x8b44
+    8bd6:	21 11       	MOV       R2, #17
+    8bd8:	0c 5c       	LJMP      R12
+    8bda:	de 07       	SJMP      $-34                  ;->0x8b96
+    8bdc:	18 8c 00 00 	.long     0x00008c18 ->35864
+    8be0:	40 00 00 50 	.long     0x50000040 ->1342177344
+    8be4:	00 07 00 00 	.long     0x00000700 ->1792
+    8be8:	e8 8a 00 00 	.long     0x00008ae8 ->35560
+    8bec:	84 89 00 00 	.long     0x00008984 ->35204
+    8bf0:	80 0a 00 40 	.long     0x40000a80 ->1073744512
+    8bf4:	0c 8a 00 00 	.long     0x00008a0c ->35340
+    8bf8:	68 8a 00 00 	.long     0x00008a68 ->35432
+    8bfc:	24 84 00 00 	.long     0x00008424 ->33828
+    8c00:	dc 89 00 00 	.long     0x000089dc ->35292
+    8c04:	00 00 00 10 	.long     0x10000000 ->268435456
+    8c08:	01 00 00 10 	.long     0x10000001 ->268435457
+    8c0c:	ff ff 2f 00 	.long     0x002fffff ->3145727
+    8c10:	30 8b 00 00 	.long     0x00008b30 ->35632
+    8c14:	44 8b 00 00 	.long     0x00008b44 ->35652
+
+00008c18 <SystemInit>:
+SystemInit():
+    8c18:	83 5f       	PUSH      {R6-R7,LR}
+    8c1a:	01 10       	MOV       R0, #1
+    8c1c:	18 45       	LD        R5, [PC + #24]        ;->0x8c7c  :=0x8610
+    8c1e:	05 5c       	LJMP      R5
+    8c20:	18 47       	LD        R7, [PC + #24]        ;->0x8c80  :=0x8632
+    8c22:	07 5c       	LJMP      R7
+    8c24:	c0 58       	MOV       R6, R0
+    8c26:	01 38       	CMP       R0, #1
+    8c28:	fd f1       	JNZ       $-3                   ;->0x8c22
+    8c2a:	00 10       	MOV       R0, #0
+    8c2c:	16 45       	LD        R5, [PC + #22]        ;->0x8c84  :=0x84f8
+    8c2e:	05 5c       	LJMP      R5
+    8c30:	0e 11       	MOV       R0, #30
+    8c32:	12 10       	MOV       R1, #2
+    8c34:	41 58       	MOV       R2, R1
+    8c36:	15 45       	LD        R5, [PC + #21]        ;->0x8c88  :=0x8544
+    8c38:	05 5c       	LJMP      R5
+    8c3a:	04 10       	MOV       R0, #4
+    8c3c:	14 45       	LD        R5, [PC + #20]        ;->0x8c8c  :=0x85e4
+    8c3e:	05 5c       	LJMP      R5
+    8c40:	06 58       	MOV       R0, R6
+    8c42:	14 45       	LD        R5, [PC + #20]        ;->0x8c90  :=0x85fc
+    8c44:	05 5c       	LJMP      R5
+    8c46:	14 45       	LD        R5, [PC + #20]        ;->0x8c94  :=0x85d8
+    8c48:	05 5c       	LJMP      R5
+    8c4a:	14 47       	LD        R7, [PC + #20]        ;->0x8c98  :=0x8624
+    8c4c:	07 5c       	LJMP      R7
+    8c4e:	c0 58       	MOV       R6, R0
+    8c50:	01 38       	CMP       R0, #1
+    8c52:	fd f1       	JNZ       $-3                   ;->0x8c4c
+    8c54:	00 10       	MOV       R0, #0
+    8c56:	12 45       	LD        R5, [PC + #18]        ;->0x8c9c  :=0x84e0
+    8c58:	05 5c       	LJMP      R5
+    8c5a:	04 10       	MOV       R0, #4
+    8c5c:	11 45       	LD        R5, [PC + #17]        ;->0x8ca0  :=0x8530
+    8c5e:	05 5c       	LJMP      R5
+    8c60:	00 10       	MOV       R0, #0
+    8c62:	11 45       	LD        R5, [PC + #17]        ;->0x8ca4  :=0x84c8
+    8c64:	05 5c       	LJMP      R5
+    8c66:	00 10       	MOV       R0, #0
+    8c68:	10 45       	LD        R5, [PC + #16]        ;->0x8ca8  :=0x8508
+    8c6a:	05 5c       	LJMP      R5
+    8c6c:	06 58       	MOV       R0, R6
+    8c6e:	10 45       	LD        R5, [PC + #16]        ;->0x8cac  :=0x8520
+    8c70:	05 5c       	LJMP      R5
+    8c72:	43 1c       	MOV       R4, #195
+    8c74:	0f 45       	LD        R5, [PC + #15]        ;->0x8cb0  :=0x40200100
+    8c76:	6c a1       	ST.W      [R5 + #5], R4
+    8c78:	83 5e       	POP       {R6-R7,PC}
+    8c7a:	00 00       	NOP      NOP      
+    8c7c:	10 86 00 00 	.long     0x00008610 ->34320
+    8c80:	32 86 00 00 	.long     0x00008632 ->34354
+    8c84:	f8 84 00 00 	.long     0x000084f8 ->34040
+    8c88:	44 85 00 00 	.long     0x00008544 ->34116
+    8c8c:	e4 85 00 00 	.long     0x000085e4 ->34276
+    8c90:	fc 85 00 00 	.long     0x000085fc ->34300
+    8c94:	d8 85 00 00 	.long     0x000085d8 ->34264
+    8c98:	24 86 00 00 	.long     0x00008624 ->34340
+    8c9c:	e0 84 00 00 	.long     0x000084e0 ->34016
+    8ca0:	30 85 00 00 	.long     0x00008530 ->34096
+    8ca4:	c8 84 00 00 	.long     0x000084c8 ->33992
+    8ca8:	08 85 00 00 	.long     0x00008508 ->34056
+    8cac:	20 85 00 00 	.long     0x00008520 ->34080
+    8cb0:	00 01 20 40 	.long     0x40200100 ->1075839232
+
+Disassembly of section .data:
+
+10000000 <wh>:
+10000000:	65                                                  e
+
+10000001 <jk>:
+10000001:	00 00 00                                            ...
